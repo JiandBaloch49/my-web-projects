@@ -1,0 +1,63 @@
+*{
+    box-sizing: border-box;
+}
+body{
+    display: flex;  
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+}
+
+.container{
+    display: flex;
+    width: 90vw;
+}
+.panel{
+    background-size: auto 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 80vh;
+    border-radius: 60px;
+    color: #fff;
+    cursor: pointer;
+    flex: 0.5;
+    margin: 10px;
+    position: relative;
+    transition: flex 0.7s ease-in;
+}
+.panel h3{
+    font-size: 24px;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    margin: 0;
+    opacity: 0;
+    
+}
+/* if we want to only the h3 when its active then we do  */
+.panel.active{
+    /* if the panel is active then we change the flex direction from 0.5 to 5 to broader its view */
+    flex: 5;
+    
+}
+ .panel.active h3{
+    /* if the panel is activated then we change the opacity from 0 to 1  */
+    opacity: 1;
+    transition: opacity 0.3s ease-in 0.4s;
+
+ }
+ @media(max-width: 480px) {
+    /* what it means is that what the styles i put in this activates when the screen is under 480px */
+    .container{
+         width: 100vw;
+         
+    }
+    /* now i want to remove the last two pannels for this width heres how can i do it  */
+    .panel:nth-of-type(4),
+    .panel:nth-of-type(5){
+        display: none;
+    }
+      
+ }
